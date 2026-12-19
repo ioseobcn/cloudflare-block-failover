@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Ciclo del vigilante</title>
+  <desc id="d">Cada cinco minutos: en modo proxy, si una IP que recibe España está en el listado de bloqueos, pasa a directo. En modo directo, tras dos lecturas seguidas sin bloqueo, vuelve al proxy.</desc>
+  <rect width="880" height="350" rx="14" fill="#ffffff"/>
+  <defs>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f7a6d"/></marker>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b85a0f"/></marker>
+  </defs>
+
+  <text x="32" y="44" font-size="20" font-weight="700" fill="#1d2330">El vigilante, una pasada cada 5 minutos</text>
+
+  <text x="440" y="84" font-size="13.5" font-weight="600" fill="#1d2330" text-anchor="middle">Una IP de tus dominios vista desde España</text>
+  <text x="440" y="102" font-size="13.5" fill="#5b6270" text-anchor="middle">está en el listado de bloqueos activos</text>
+  <path d="M282,150 C380,112 500,112 598,150" fill="none" stroke="#1f7a6d" stroke-width="2.5" marker-end="url(#o)"/>
+
+  <rect x="60" y="134" width="220" height="96" rx="48" fill="#fff6ee" stroke="#f38020" stroke-width="2.5"/>
+  <text x="170" y="176" font-size="17" font-weight="700" fill="#b85a0f" text-anchor="middle">PROXY</text>
+  <text x="170" y="200" font-size="13" fill="#8a5a2b" text-anchor="middle">estado normal</text>
+
+  <rect x="600" y="134" width="220" height="96" rx="48" fill="#e8f5f2" stroke="#1f7a6d" stroke-width="2.5"/>
+  <text x="710" y="176" font-size="17" font-weight="700" fill="#1f7a6d" text-anchor="middle">DIRECTO</text>
+  <text x="710" y="200" font-size="13" fill="#1f7a6d" text-anchor="middle">IP propia, sin proxy</text>
+
+  <path d="M598,214 C500,252 380,252 282,214" fill="none" stroke="#b85a0f" stroke-width="2.5" marker-end="url(#p)"/>
+  <text x="440" y="270" font-size="13.5" font-weight="600" fill="#1d2330" text-anchor="middle">Esas IP llevan 2 lecturas seguidas</text>
+  <text x="440" y="288" font-size="13.5" fill="#5b6270" text-anchor="middle">sin bloqueo en ninguna operadora</text>
+
+  <text x="32" y="320" font-size="12.5" fill="#5b6270">Respaldo: si el listado no responde, dos sondas HTTP seguidas fallando desde España también activan el cambio.</text>
+  <text x="32" y="338" font-size="12.5" fill="#5b6270">Ante cualquier error, no cambia de modo.</text>
+</svg>

@@ -1,0 +1,23 @@
+# Origen directo para el modo «directo». Cambia 203.0.113.10 por tu IP dedicada.
+# cloudflare.env (permisos 600, fuera de git): CF_API_TOKEN=...
+services:
+  caddy:
+    build: .
+    container_name: caddy-failover
+    restart: unless-stopped
+    env_file:
+      - ./cloudflare.env
+    ports:
+      - "203.0.113.10:80:80"
+      - "203.0.113.10:443:443"
+      - "203.0.113.10:443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    # Si tus backends escuchan en el host, usa network_mode: host o
+    # extra_hosts: ["host.docker.internal:host-gateway"] y apunta ahí.
+
+volumes:
+  caddy_data:
+  caddy_config:

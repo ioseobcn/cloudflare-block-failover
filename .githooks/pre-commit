@@ -1,0 +1,6 @@
+#!/bin/sh
+# Bloquea el commit si el escaneo anti-fugas o las pruebas fallan.
+# Activar una vez: git config core.hooksPath .githooks
+set -e
+python3 scripts/check-no-private.py
+python3 -m unittest -q test_failover

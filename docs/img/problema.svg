@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">El bloqueo colateral</title>
+  <desc id="d">Una operadora española bloquea una IP compartida de Cloudflare porque una web pirata la usa; las webs legítimas que comparten esa IP también dejan de cargar.</desc>
+  <rect width="880" height="340" rx="14" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6270"/></marker>
+  </defs>
+
+  <text x="32" y="44" font-size="20" font-weight="700" fill="#1d2330">El problema: un bloqueo por IP alcanza a todos los que la comparten</text>
+
+  <!-- Usuario -->
+  <rect x="32" y="120" width="150" height="96" rx="10" fill="#eef1f6" stroke="#c9cfdb"/>
+  <text x="107" y="160" font-size="15" font-weight="600" fill="#1d2330" text-anchor="middle">Usuario en España</text>
+  <text x="107" y="184" font-size="13" fill="#5b6270" text-anchor="middle">Movistar, Vodafone,</text>
+  <text x="107" y="201" font-size="13" fill="#5b6270" text-anchor="middle">MasOrange, DIGI…</text>
+
+  <line x1="182" y1="168" x2="300" y2="168" stroke="#5b6270" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- Bloqueo -->
+  <rect x="304" y="132" width="132" height="72" rx="10" fill="#fdecec" stroke="#d64545" stroke-width="2"/>
+  <text x="370" y="162" font-size="15" font-weight="700" fill="#b42f2f" text-anchor="middle">Bloqueo</text>
+  <text x="370" y="184" font-size="13" fill="#b42f2f" text-anchor="middle">de la IP entera</text>
+
+  <line x1="436" y1="168" x2="530" y2="168" stroke="#d64545" stroke-width="2" stroke-dasharray="6 5"/>
+  <g transform="translate(483 168)">
+    <circle r="15" fill="#d64545"/>
+    <path d="M-6,-6 L6,6 M6,-6 L-6,6" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- IP compartida -->
+  <rect x="534" y="78" width="314" height="232" rx="12" fill="#fff6ee" stroke="#f38020" stroke-width="2"/>
+  <text x="691" y="106" font-size="15" font-weight="700" fill="#b85a0f" text-anchor="middle">Una IP anycast de Cloudflare</text>
+  <text x="691" y="126" font-size="12.5" fill="#8a5a2b" text-anchor="middle">compartida por cientos de webs</text>
+
+  <rect x="556" y="142" width="270" height="40" rx="8" fill="#fdecec" stroke="#d64545"/>
+  <text x="691" y="167" font-size="14" fill="#b42f2f" text-anchor="middle">Web que emite partidos sin permiso</text>
+
+  <rect x="556" y="192" width="270" height="40" rx="8" fill="#ffffff" stroke="#c9cfdb"/>
+  <text x="691" y="217" font-size="14" fill="#1d2330" text-anchor="middle">Tu web, tu tienda, tu SaaS</text>
+
+  <rect x="556" y="242" width="270" height="40" rx="8" fill="#ffffff" stroke="#c9cfdb"/>
+  <text x="691" y="267" font-size="14" fill="#1d2330" text-anchor="middle">Otras webs legítimas</text>
+
+  <text x="32" y="296" font-size="13.5" fill="#5b6270">El bloqueo se dirige a la primera, pero en la práctica</text>
+  <text x="32" y="316" font-size="13.5" fill="#5b6270">ninguna carga desde esas operadoras mientras dura el partido.</text>
+</svg>

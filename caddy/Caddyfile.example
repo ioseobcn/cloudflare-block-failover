@@ -1,0 +1,61 @@
+# Caddy como origen directo para el modo «directo» del failover.
+# Escucha solo en la IP dedicada (ver docker-compose.yml) y saca los
+# certificados por DNS-01 con Cloudflare, así ya están listos antes de que
+# haga falta conmutar.
+
+{
+	email admin@example.com
+	acme_dns cloudflare {$CF_API_TOKEN}
+	grace_period 20s
+}
+
+# Cabeceras que en modo normal pondría Cloudflare.
+(common) {
+	encode zstd gzip
+	header {
+		?Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+}
+
+# Sin el WAF de Cloudflare, al menos protege lo más atacado de WordPress.
+# (rate_limit necesita el plugin caddy-ratelimit; ver Dockerfile.)
+(wordpress) {
+	@xmlrpc path /xmlrpc.php
+	respond @xmlrpc 403
+	rate_limit {
+		zone wp_login {
+			match {
+				method POST
+				path /wp-login.php
+			}
+			key {remote_host}
+			events 5
+			window 1m
+		}
+	}
+}
+
+# Un bloque por cada hostname de [records], apuntando al mismo backend que
+# usa tu túnel o tu proxy en modo normal.
+
+example.com, www.example.com {
+	import common
+	reverse_proxy 127.0.0.1:8080
+}
+
+app.example.org {
+	import common
+	reverse_proxy 127.0.0.1:3000
+}
+
+api.example.org {
+	import common
+	# Streaming o conexiones largas (SSE, MCP…): sin compresión y timeouts amplios.
+	reverse_proxy 127.0.0.1:9000 {
+		transport http {
+			read_timeout 300s
+		}
+	}
+}

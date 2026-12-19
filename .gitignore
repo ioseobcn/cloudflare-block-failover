@@ -1,0 +1,10 @@
+# Nunca al repo: configuración real, tokens, estado y logs.
+config.toml
+*.env
+cloudflare.env
+state.json
+*.log
+caddy/Caddyfile
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,47 @@
+# cloudflare-block-failover — configuración de ejemplo.
+# Cópiala a /etc/cloudflare-block-failover/config.toml y cambia los valores.
+# Nunca pongas el token aquí: va en la variable CF_API_TOKEN o en token_file.
+
+# IP pública de tu servidor que servirá las webs en modo directo.
+# Mejor una IP dedicada solo a esto (por ejemplo, una IP adicional del proveedor).
+target_ip = "203.0.113.10"
+
+# Prefijos de tus IP propias, para no confundirlas nunca con IP de Cloudflare.
+own_ip_prefixes = ["203.0.113."]
+
+# Un hostname de los tuyos que esté detrás de Cloudflare: lo usa la sonda HTTP
+# desde España cuando el listado de bloqueos no responde.
+probe_host = "www.example.com"
+
+# Fichero con una línea CF_API_TOKEN=... (permisos 600). Opcional si exportas
+# CF_API_TOKEN en el entorno. Permisos del token: Zone › DNS › Edit y
+# Zone › Zone › Read, solo en las zonas de abajo.
+token_file = "/etc/cloudflare-block-failover/cloudflare.env"
+
+# Dónde se guarda el estado entre pasadas.
+state_file = "/var/lib/cloudflare-block-failover/state.json"
+
+# Cómo están tus registros en modo normal (detrás del proxy de Cloudflare).
+# Con Cloudflare Tunnel:   type = "CNAME", content = "<uuid-del-túnel>.cfargotunnel.com"
+# Con origen por IP:       type = "A",     content = "<IP de tu origen>"
+[proxy_record]
+type = "CNAME"
+content = "00000000-0000-0000-0000-000000000000.cfargotunnel.com"
+
+# Modo directo: A <target_ip>, sin proxy. TTL corto para que la vuelta sea rápida.
+[direct_record]
+ttl = 300
+
+# Nombres que se conmutan, por zona. "@" es el apex.
+# Todos deben tener exactamente un registro A o CNAME (los CAA, MX y TXT no se tocan).
+[records]
+"example.com" = ["@", "www"]
+"example.org" = ["app", "api"]
+
+# Opcional: valores por defecto razonables.
+[detection]
+watched_isps = ["movistar", "masmovil", "masorange", "orange", "vodafone", "digi"]
+required_consecutive = 2          # lecturas seguidas antes de actuar
+max_blocklist_age_seconds = 900   # descarta un listado con más de 15 min
+# blocklist_url = "https://hayahora.futbol/estado/data.json"
+# checkhost_api = "https://check-host.net"
